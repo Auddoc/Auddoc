@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try the demo</title>
+<meta name="description" content="A working prototype of listening, reading and highlighting together, using sample text only.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="Auddoc home"><span class="mark" aria-hidden="true">A</span> Auddoc</a>
+    <nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="laboratories.html">For laboratories</a></li><li><a href="security.html">Security and status</a></li><li><a href="demo.html" aria-current="page">Try the demo</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+  </div>
+  <div class="wrap">
+    <details class="opts" id="opts" hidden>
+      <summary>Reading options</summary>
+      <div class="opts-grid">
+        <label>Text size <select id="o-size"><option value="100">Standard</option><option value="115">Larger</option><option value="130">Much larger</option></select></label>
+        <label>Spacing <select id="o-spacing"><option value="normal">Standard</option><option value="relaxed">Relaxed</option></select></label>
+        <label>Background <select id="o-tint"><option value="none">Standard (follows your device)</option><option value="cream">Cream</option><option value="blue">Pale blue</option><option value="green">Pale green</option></select></label>
+        <label>Typeface <select id="o-font"><option value="default">Standard</option><option value="clear">Plain sans-serif</option></select></label>
+        <button type="button" id="o-reset" class="btn ghost">Reset</button>
+      </div>
+      <p class="small">Saved in this browser only. Nothing is sent to us.</p>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<section class="wrap narrow demo">
+<h1>Try the listening demo</h1>
+<p class="lead">Listen and read at the same time. The sentence being spoken is highlighted, and the word is marked as it is read.</p>
+<div class="notice"><strong>This is a demonstration only.</strong> It uses sample text written for this page, not a real laboratory document. The voice comes from your own device or browser, not from Auddoc's production voice service. Nothing you do here is recorded or sent anywhere.</div>
+<p id="d-unsupported" class="notice" hidden>Your browser cannot read text aloud, so the audio will not play. You can still read the text and use the highlighting by tapping a sentence. Chrome, Edge and Safari usually work.</p>
+<div class="player" role="group" aria-label="Audio controls">
+ <div class="row">
+  <button type="button" class="btn" id="d-play" aria-pressed="false">Play</button>
+  <button type="button" class="btn ghost" id="d-back">Back 30 s</button>
+  <button type="button" class="btn ghost" id="d-fwd">Forward 30 s</button>
+  <button type="button" class="btn ghost" id="d-replay">Replay sentence</button>
+  <button type="button" class="btn ghost" id="d-restart">Start again</button>
+ </div>
+ <div class="row opts-grid">
+  <label>Speed <select id="d-speed"><option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select></label>
+  <label>Voice <select id="d-voice"><option value="">Device default</option></select></label>
+  <label class="chk"><input type="checkbox" id="d-follow" checked> Highlight as it is read</label>
+ </div>
+ <p class="small" id="d-status" role="status" aria-live="polite">Ready. Press Play, or tap any sentence to start from there.</p>
+ <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="d-bar"></div></div>
+</div>
+<article id="d-text" class="reading" aria-label="Sample procedure text"></article>
+<p class="small">Skip buttons move by about 30 seconds of speech. Because this demo uses your device's voice, which gives no exact timeline, the jump is an estimate rounded to whole sentences. The full product will use pre-made audio with exact positions.</p>
+<p><a class="btn" href="contact.html">Talk to us about a pilot</a></p>
+</section>
+<script src="demo.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Auddoc</strong> is in development and has not yet been used with real customer documents.</p>
+    <p>Auddoc is not NHS approved, ISO certified, MHRA approved or UKAS approved.</p>
+    <p><a href="accessibility.html">Accessibility</a> · <a href="privacy.html">Privacy notice</a> · <a href="contact.html">Contact</a> · <a href="mailto:auddoc@auddoc.net">auddoc@auddoc.net</a></p>
+    <p class="small"><span class="todo">[Company legal name and registered number]</span> · © 2026</p>
+  </div>
+</footer>
+</body>
+</html>
