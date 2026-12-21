@@ -47,7 +47,7 @@
     synth.cancel();
     var u = new SpeechSynthesisUtterance(TEXT[cur]);
     u.rate = speed; u.lang = 'en-GB';
-    var vi = $('d-voice').value; if (vi !== '') { var v = voices[+vi]; if (v) { u.voice = v; u.lang = v.lang; } }
+    var vi = $('d-voice').value, v = vi !== '' ? voices[+vi] : voices[0]; if (v) { u.voice = v; u.lang = v.lang; }
     u.onboundary = function (e) {
       if (my !== token || !$('d-follow').checked || e.name === 'sentence') return;
       var ws = words[cur], k;
@@ -80,11 +80,22 @@
   $('d-voice').addEventListener('change', function () { if (playing) speak(); });
   $('d-follow').addEventListener('change', function () { clearWords(); mark(); });
 
+  function score(v) {
+    var n = v.name || '', s = 0;
+    if (/^en[-_]GB$/i.test(v.lang)) s += 10;
+    if (/natural|neural|online/i.test(n)) s += 6;
+    if (/premium|enhanced/i.test(n)) s += 5;
+    if (/sonia|libby|ryan|maisie|daniel|serena|kate|stephanie|oliver|martha|hollie|thomas|google uk english/i.test(n)) s += 3;
+    if (/compact|eloquence|novelty|whisper|bad news|bells|boing|zarvox|trinoids/i.test(n)) s -= 8;
+    return s;
+  }
   function loadVoices() {
     if (!supported) return;
-    var all = synth.getVoices() || [], sel = $('d-voice'); voices = all.filter(function (v) { return /^en/i.test(v.lang); });
-    sel.length = 1;
-    voices.forEach(function (v, i) { var o = document.createElement('option'); o.value = String(i); o.textContent = v.name + ' (' + v.lang + ')'; sel.appendChild(o); });
+    var all = synth.getVoices() || [], sel = $('d-voice');
+    var gb = all.filter(function (v) { return /^en[-_]GB$/i.test(v.lang); });
+    voices = (gb.length ? gb : all.filter(function (v) { return /^en/i.test(v.lang); })).slice().sort(function (x, y) { return score(y) - score(x); });
+    sel.length = 1; sel.options[0].textContent = 'Best British voice on this device (automatic)';
+    voices.forEach(function (v, i) { var o = document.createElement('option'); o.value = String(i); o.textContent = v.name + ' (' + v.lang + ')' + (score(v) >= 16 ? ' - more natural' : ''); sel.appendChild(o); });
   }
   if (!supported) { $('d-unsupported').hidden = false; $('d-play').disabled = true; }
   else { loadVoices(); if (synth.addEventListener) synth.addEventListener('voiceschanged', loadVoices); }
